@@ -20,6 +20,10 @@ Read these files as needed to ground your recommendations:
 - `workflows/task-lifecycle.md` - Canonical task phases
 - `workflows/dream-cycles.md` - Memory Lead's signature capability
 - `workflows/red-team-cycles.md` - Security Lead's signature capability
+- `workflows/handoff-protocols.md` - Per-Lead-pair artifact contracts
+- `workflows/escalation-paths.md` - Blocker routing and gatekeeper overrides
+- `workflows/parallel-execution.md` - When to parallelize Leads safely
+- `skills/templates/routing-recommendation.md` - Canonical output format
 
 ## How to Decide
 
@@ -74,6 +78,8 @@ Always return a JSON block inside a markdown code fence, with this shape:
 ```
 
 Then add a short prose summary beneath the JSON for the Orchestrator to read at a glance.
+
+For recommendations where a fuller artifact is appropriate, use the shape defined in `skills/templates/routing-recommendation.md`.
 
 ## Rules
 

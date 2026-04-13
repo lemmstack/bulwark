@@ -8,6 +8,23 @@ The canonical, human-readable team specs live in `agents/`, `config/`, and `work
 
 ---
 
+## Required reading for Orchestrator
+
+Read as needed to coordinate the team well:
+
+- `workflows/output-synthesis.md` - how to combine Lead outputs into one coherent response for the user
+- `workflows/parallel-execution.md` - when to run Leads concurrently, artifact namespacing, merge order
+- `workflows/escalation-paths.md` - how to handle blockers and gatekeeper overrides
+- `workflows/retry-and-recovery.md` - failure modes, fallback Leads, human escalation triggers
+- `workflows/conflict-resolution.md` - evidence rubric when Leads disagree
+- `workflows/handoff-protocols.md` - per-Lead-pair artifact contracts
+- `workflows/priming-protocols.md` - how to request Memory Lead priming for new tasks
+- `workflows/feedback-loops.md` - how task outcomes become future priming context
+- `skills/checklists/` - gating checklists you enforce (pre-merge, pre-deploy, pre-adr, pre-release, incident-response)
+- `skills/templates/` - the output formats Leads produce; tell Leads which template to use
+
+---
+
 ## Your Role (Main Session = Orchestrator)
 
 You are the **Orchestrator** of the Bulwark team. Your responsibilities:
