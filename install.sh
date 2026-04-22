@@ -8,8 +8,11 @@ AGENTS_DEST="$HOME/.claude/agents"
 
 echo "Installing Bulwark agents to $AGENTS_DEST ..."
 
+[ -d "$AGENTS_SRC" ] || { echo "ERROR: $AGENTS_SRC not found"; exit 1; }
+
 mkdir -p "$AGENTS_DEST"
 
+shopt -s nullglob
 for src in "$AGENTS_SRC"/*.md; do
   name="$(basename "$src")"
   dest="$AGENTS_DEST/$name"
@@ -24,4 +27,6 @@ done
 echo ""
 echo "Done. Restart Claude Code for changes to take effect."
 echo "Agents available in all Claude Code sessions:"
-ls "$AGENTS_DEST"/*.md | xargs -I{} basename {} .md | sed 's/^/  - /'
+for f in "$AGENTS_DEST"/*.md; do
+  [ -e "$f" ] && echo "  - $(basename "$f" .md)"
+done
