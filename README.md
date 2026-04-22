@@ -1,8 +1,6 @@
 # Bulwark
 
-A custom AI agent team system designed around a central **Orchestrator** coordinating 10 specialized **Lead** agents, each owning a distinct domain of the software development lifecycle.
-
-Bulwark is not a runtime or framework - this repository contains the **design specifications** for the team: role definitions, responsibilities, interaction patterns, MCP server allocations, and workflow specs that can be used to instantiate the team in any compatible agent runtime.
+A fully implemented AI agent team built for Claude Code. Bulwark wires one **Orchestrator** session to 10 specialized **Lead** subagents, each owning a distinct domain of the software development lifecycle.
 
 ## Team Composition
 
@@ -22,13 +20,28 @@ Bulwark is not a runtime or framework - this repository contains the **design sp
 
 All Leads report to the Orchestrator. The Orchestrator is the only agent that routes tasks and makes cross-domain tradeoffs.
 
+## How It Works
+
+1. Open Claude Code with this repository as the working directory.
+2. `CLAUDE.md` is automatically loaded by Claude Code and primes the main session to act as the Orchestrator.
+3. The Orchestrator dispatches work to Leads via the Claude Code `Agent` tool.
+4. Each Lead lives in `.claude/agents/` — Claude Code wires these as named subagents at startup.
+5. Leads consult `skills/` (checklists, playbooks, templates) and `workflows/` (inter-agent protocols) during their work.
+6. The Orchestrator synthesizes Lead outputs into a single response.
+
+The main session never writes code or docs directly. It decomposes, routes, and synthesizes. The Leads do the domain work.
+
+To iterate on the team — tighten a prompt, add a playbook, adjust a routing rule — see `ITERATION.md`.
+
 ## Repository Layout
 
 ```
 bulwark/
+├── CLAUDE.md                    # Primes the main Claude Code session as Orchestrator
+├── ITERATION.md                 # How to iterate and improve the team over time
 ├── README.md                    # This file
-├── agents/                      # Per-agent specifications
-│   ├── 00-team-overview.md      # Team composition and interaction map
+├── agents/                      # Canonical, human-readable per-agent specifications
+│   ├── 00-team-overview.md      # Team composition, authority matrix, interaction map
 │   ├── 01-orchestrator.md
 │   ├── 02-research-lead.md
 │   ├── 03-planner.md
@@ -40,14 +53,42 @@ bulwark/
 │   ├── 09-security-lead.md
 │   ├── 10-critic-lead.md
 │   └── 11-ux-lead.md
-├── config/                      # Cross-team configuration
+├── config/
 │   ├── mcp-servers.md           # MCP server allocations per agent
 │   └── team-rules.md            # Cross-team rules and conventions
-└── workflows/                   # Team workflow specifications
-    ├── task-lifecycle.md        # How a task flows through the team
-    ├── dream-cycles.md          # Memory Lead dream cycle specs
-    └── red-team-cycles.md       # Security Lead red team simulation specs
+├── workflows/                   # Inter-agent protocol specifications
+│   ├── task-lifecycle.md        # How a task flows through the team
+│   ├── conflict-resolution.md   # Evidence rubric when Leads disagree
+│   ├── dream-cycles.md          # Memory Lead dream cycle specs
+│   ├── escalation-paths.md      # Blockers and gatekeeper overrides
+│   ├── feedback-loops.md        # How outcomes become future priming context
+│   ├── handoff-protocols.md     # Per-Lead-pair artifact contracts
+│   ├── output-synthesis.md      # How the Orchestrator combines Lead outputs
+│   ├── parallel-execution.md    # Concurrent Lead execution and merge order
+│   ├── priming-protocols.md     # Memory Lead priming for new tasks
+│   ├── red-team-cycles.md       # Security Lead red team simulation specs
+│   └── retry-and-recovery.md    # Failure modes and fallback Leads
+├── skills/                      # Reusable skill artifacts for Leads
+│   ├── README.md                # Skills library index and governance
+│   ├── checklists/              # 7 gating checklists (pre-merge, pre-deploy, etc.)
+│   ├── playbooks/               # 14 reference playbooks (STRIDE, WCAG, pre-mortem, etc.)
+│   └── templates/               # 13 output templates (ADR, threat model, test report, etc.)
+└── .claude/
+    └── agents/                  # Claude Code runtime subagent definitions (11 agents)
+        ├── router.md            # Dispatch advisor for complex or ambiguous requests
+        ├── research-lead.md
+        ├── planner.md
+        ├── dev-lead.md
+        ├── devops-lead.md
+        ├── qa-lead.md
+        ├── documentation-lead.md
+        ├── memory-lead.md
+        ├── security-lead.md
+        ├── critic-lead.md
+        └── ux-lead.md
 ```
+
+The `agents/` directory contains the canonical specs — the authoritative descriptions of each Lead's role, responsibilities, and rules. The `.claude/agents/` directory contains the runtime surface — the system prompts Claude Code loads when it instantiates subagents. Both stay in sync; `agents/` is the source of truth.
 
 ## Design Principles
 
@@ -60,4 +101,6 @@ bulwark/
 
 ## Status
 
-This is a greenfield design. See individual agent specs in `agents/` for full details.
+Bulwark is fully implemented and operational. Start Claude Code in this directory and the team is live.
+
+The system is designed for continuous iteration. See `ITERATION.md` for the tweak loop, commit conventions, and guidance on running periodic Deep Dreams with the Memory Lead to extract improvement patterns from accumulated usage.
