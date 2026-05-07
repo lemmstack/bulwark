@@ -20,6 +20,22 @@ A fully implemented AI agent team built for Claude Code. Bulwark wires one **Orc
 
 All Leads report to the Orchestrator. The Orchestrator is the only agent that routes tasks and makes cross-domain tradeoffs.
 
+## Installation
+
+Run `install.sh` from the repo root to symlink the Bulwark agents into `~/.claude/agents/`, making them available in any Claude Code session:
+
+```bash
+./install.sh
+```
+
+Pass `--dry-run` (or `-n`) to preview what would be linked without making any filesystem changes:
+
+```bash
+./install.sh --dry-run
+```
+
+Dry-run output is prefixed with `[dry-run]` so it is unambiguous. No directories are created and no symlinks are written. Re-run without the flag to apply.
+
 ## How It Works
 
 1. Open Claude Code with this repository as the working directory.
